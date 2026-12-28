@@ -3,3 +3,5 @@ github-publish/
 *.mp4
 *.mov
 .DS_Store
+.chrome-profile/BrowserMetrics
+.solar-work
