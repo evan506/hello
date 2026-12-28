@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>이번 주 점심 주간 계획</title>
+  <style>
+    :root {
+      --bg: #f5f7f6;
+      --card: #ffffff;
+      --text: #1f2933;
+      --muted: #5f6b76;
+      --line: #e2e6ea;
+      --accent: #2f6f4e;
+      --accent-soft: #eaf1ec;
+      --accent-dark: #234d38;
+      --warm-soft: #fbf6ec;
+      --warm-line: #e7dcc4;
+      --warm-text: #7a5c2b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 40px 20px 56px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+                   "Malgun Gothic", "Noto Sans KR", sans-serif;
+      line-height: 1.65;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 40px 36px 32px;
+      box-shadow: 0 10px 30px rgba(31, 41, 51, 0.07);
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+
+    .period {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .today {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .summary {
+      margin: 26px 0 8px;
+      padding: 20px 22px;
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      background: #f8faf8;
+    }
+
+    .summary .label {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .summary p {
+      margin: 0;
+      font-size: 15.5px;
+    }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 38px 0 12px;
+      font-size: 20px;
+      letter-spacing: -0.01em;
+    }
+
+    .num {
+      display: inline-grid;
+      place-items: center;
+      flex: 0 0 auto;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 12px 0 4px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 620px;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+
+    thead th {
+      padding: 11px 13px;
+      border-bottom: 1px solid #d7e2d9;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #fafbfb; }
+
+    td.day,
+    td.date {
+      white-space: nowrap;
+    }
+
+    td.day {
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    td.date { color: var(--muted); }
+
+    .note {
+      margin: 10px 2px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .callout {
+      margin: 18px 0 0;
+      padding: 14px 16px;
+      border: 1px solid var(--warm-line);
+      border-radius: 10px;
+      background: var(--warm-soft);
+      font-size: 14px;
+    }
+
+    .callout .tag {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--warm-text);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .callout p { margin: 0; }
+
+    .assumption {
+      margin: 14px 0 4px;
+      padding: 16px 18px;
+      border: 1px solid #dfe5ea;
+      border-radius: 12px;
+      background: #f7f9fb;
+      font-size: 14px;
+    }
+
+    .assumption strong { color: var(--accent-dark); }
+
+    ul.tips {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      font-size: 14.5px;
+    }
+
+    ul.tips li { margin: 6px 0; }
+
+    .timeline {
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: 14.5px;
+    }
+
+    .timeline li {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .timeline li:last-child { border-bottom: none; }
+
+    .timeline .day {
+      font-weight: 700;
+      color: var(--accent-dark);
+      white-space: nowrap;
+    }
+
+    .checklist {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      font-size: 14.5px;
+    }
+
+    .checklist li { margin: 7px 0; }
+
+    footer {
+      margin-top: 34px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 20px 12px 40px; }
+      .wrap { padding: 24px 18px 24px; }
+      h1 { font-size: 24px; }
+      table { min-width: 560px; font-size: 13.5px; }
+      thead th, tbody td { padding: 9px 10px; }
+      .timeline li { grid-template-columns: 1fr; gap: 2px; }
+      .summary { padding: 16px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="eyebrow">주간 점심 계획</p>
+    <h1>이번 주 점심 메뉴와 준비</h1>
+    <p class="period">2026년 12월 21일(월)부터 12월 25일(금)까지 · 하루 한 가지씩 5가지</p>
+    <p class="today">오늘 12월 22일(화)은 카레라이스예요</p>
+
+    <section class="summary" aria-labelledby="summary-title">
+      <span class="label" id="summary-title">한 줄 요약</span>
+      <p>추운 주간의 점심 후보는 간단함, 든든함, 가벼움으로 역할이 나뉘어 있어 요일마다 성격이 겹치지 않아요. 오늘은 카레라이스로 간단히 먹고, 목요일 불고기 덮밥으로 든든하게 채우는 흐름이에요.</p>
+    </section>
+
+    <h2><span class="num">1</span>이번 주 메뉴</h2>
+    <div class="table-wrap">
+      <table>
+        <caption class="note" style="caption-side: top; text-align: left; padding: 10px 12px 0; border: 0;">월요일부터 금요일까지 하루 한 가지씩, 총 5가지 메뉴 후보예요.</caption>
+        <thead>
+          <tr>
+            <th scope="col">요일</th>
+            <th scope="col">날짜</th>
+            <th scope="col">메뉴</th>
+            <th scope="col">메모</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="day">월</td>
+            <td class="date">12월 21일</td>
+            <td>김치찌개 정식</td>
+            <td>국물이 좋아 추운 날 먹기 좋아요</td>
+          </tr>
+          <tr>
+            <td class="day">화</td>
+            <td class="date">12월 22일</td>
+            <td>카레라이스</td>
+            <td>간단하고 빠르게 먹기 편해요</td>
+          </tr>
+          <tr>
+            <td class="day">수</td>
+            <td class="date">12월 23일</td>
+            <td>비빔밥</td>
+            <td>채소와 밥으로 가볍게 한 끼 하기 좋아요</td>
+          </tr>
+          <tr>
+            <td class="day">목</td>
+            <td class="date">12월 24일</td>
+            <td>불고기 덮밥</td>
+            <td>든든하게 먹기 좋은 메뉴예요</td>
+          </tr>
+          <tr>
+            <td class="day">금</td>
+            <td class="date">12월 25일</td>
+            <td>초밥 정식</td>
+            <td>주말 전에 기분 전환하기 좋아요</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">원문에는 기간이 12월 21일~27일(일)로 적혀 있지만, 실제 후보는 월요일부터 금요일까지 5가지예요. 토요일과 일요일 메뉴는 아직 없어요.</p>
+
+    <h2><span class="num">2</span>메뉴 비교와 주간 균형</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">요일</th>
+            <th scope="col">메뉴</th>
+            <th scope="col">성격</th>
+            <th scope="col">어울리는 상황</th>
+            <th scope="col">참고</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="day">월 12월 21일</td>
+            <td>김치찌개 정식</td>
+            <td>국물 중심, 따뜻하고 든든함</td>
+            <td>추운 날, 속이 든든한 식사가 필요할 때</td>
+            <td>국물이 중심이라 채소 비중은 상대적으로 적어요</td>
+          </tr>
+          <tr>
+            <td class="day">화 12월 22일</td>
+            <td>카레라이스</td>
+            <td>간단함, 빠르게 먹기 편함</td>
+            <td>시간이 없을 때, 가볍게 한 끼 때울 때</td>
+            <td>밥과 카레라 구성이 단순해 준비가 쉬운 편이에요</td>
+          </tr>
+          <tr>
+            <td class="day">수 12월 23일</td>
+            <td>비빔밥</td>
+            <td>가벼움, 채소 균형</td>
+            <td>가볍게 먹고 싶거나 채소 섭취를 늘리고 싶을 때</td>
+            <td>채소 비중이 높고 국물은 없는 편이에요</td>
+          </tr>
+          <tr>
+            <td class="day">목 12월 24일</td>
+            <td>불고기 덮밥</td>
+            <td>든든함, 고기 중심</td>
+            <td>활동량이 많은 날, 포만감이 필요할 때</td>
+            <td>단백질과 탄수화물이 함께 채워져요</td>
+          </tr>
+          <tr>
+            <td class="day">금 12월 25일</td>
+            <td>초밥 정식</td>
+            <td>담백함, 가벼운 기분 전환</td>
+            <td>주말 전 기분을 바꾸고 싶을 때</td>
+            <td>재료를 골라 먹기 좋아 가볍게 즐겨요</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="margin: 14px 0 0; font-size: 14.5px;">월(국물·따뜻함)에서 화(간단함), 수(채소·가벼움), 목(든든함), 금(담백함)으로 이어져서 같은 성격이 연속되지 않아요. 다만 국물과 채소 비중이 월과 목에 상대적으로 적고 수가 가장 채소 중심이라, 채소 섭취가 걱정되는 주라면 수 식사에 나물이나 반찬을 조금 더 챙기는 편이 좋아요.</p>
+
+    <div class="callout">
+      <span class="tag">제안</span>
+      <p>금요일이 담백하고 가벼운 편이니, 목 불고기 덮밥과 겹치지 않게 금요일에 생채소를 곁들이면 주간 균형이 더 좋아져요.</p>
+    </div>
+
+    <h2><span class="num">3</span>장보기와 준비</h2>
+    <div class="assumption">
+      <strong>가정:</strong> 한 사람이 집에서 직접 조리해 점심으로 먹는 1인분 기준이에요. 쌀과 기본 양념은 집에 있다고 보았고, 가격은 적지 않았어요. 초밥용 생선처럼 신선도가 중요한 품목은 당일 구매를 전제로 합니다.
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">범주</th>
+            <th scope="col">재료</th>
+            <th scope="col">쓰이는 메뉴</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="day">곡물·밥</td>
+            <td>쌀(밥용·초밥용), 초밥용 식초</td>
+            <td>김치찌개·카레·비빔밥·불고기 덮밥의 밥, 초밥</td>
+          </tr>
+          <tr>
+            <td class="day">채소</td>
+            <td>양파, 대파, 당근, 감자, 김치, 콩나물 또는 시금치, 애호박, 오이, 단무지</td>
+            <td>대부분 메뉴에 조금씩</td>
+          </tr>
+          <tr>
+            <td class="day">단백질</td>
+            <td>돼지고기, 소고기, 두부, 생선회, 달걀</td>
+            <td>김치찌개·카레·비빔밥·불고기·초밥</td>
+          </tr>
+          <tr>
+            <td class="day">양념·기타</td>
+            <td>간장, 고추장, 고춧가루, 참기름, 설탕, 마늘, 카레가루, 와사비</td>
+            <td>공통</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ul class="tips">
+      <li>양파·대파·당근은 5일간 조금씩 쓰이니 한 번에 사서 손질해 두세요.</li>
+      <li>돼지고기와 소고기는 필요한 만큼만 사고, 남으면 냉동해 비빔밥이나 덮밥에 활용하세요.</li>
+      <li>채소는 데쳐 두면 비빔밥·덮밥에 재사용할 수 있어요. 남은 채소는 다음 날 볶음밥에 활용하면 좋아요.</li>
+    </ul>
+
+    <ol class="timeline">
+      <li>
+        <span class="day">월요일 전 주말 (12월 19~20일)</span>
+        <span class="what">쌀 계량, 양파·당근·대파 손질, 양념 소분</span>
+      </li>
+      <li>
+        <span class="day">월 (12월 21일)</span>
+        <span class="what">김치찌개 조리, 두부·대파 마무리</span>
+      </li>
+      <li>
+        <span class="day">화 (12월 22일)</span>
+        <span class="what">카레 재료 손질 후 한 번에 조리, 남으면 수 비빔밥 토핑으로 활용</span>
+      </li>
+      <li>
+        <span class="day">수 (12월 23일)</span>
+        <span class="what">비빔밥용 채소 데치기, 달걀 준비</span>
+      </li>
+      <li>
+        <span class="day">목 (12월 24일)</span>
+        <span class="what">불고기 고기를 양념에 미리 재워 두기</span>
+      </li>
+      <li>
+        <span class="day">금 (12월 25일)</span>
+        <span class="what">초밥용 밥과 생선을 당일 구매해 바로 사용</span>
+      </li>
+    </ol>
+
+    <h2><span class="num">4</span>확인해 주실 것</h2>
+    <ul class="checklist">
+      <li>이 페이지는 <strong>집밥 1인분</strong>을 가정했어요. 외식이면 장보기와 준비 부분은 참고해 주세요.</li>
+      <li>인원은 1명으로 가정했어요. 여러 명이면 재료와 조리 시간을 조정해야 해요.</li>
+      <li>예산이나 가격 정보는 원문에 없어서 비용은 다루지 않았어요.</li>
+      <li>원문은 12월 21일~27일(일)로 적혀 있지만 메뉴는 12월 25일(금)까지예요. 주말 메뉴가 필요하면 알려 주세요.</li>
+      <li>재료 수량과 조리법은 일반적인 가정이에요. 냉장고 상황, 인원, 취향에 따라 조정해 주세요.</li>
+    </ul>
+
+    <footer>확인하지 않은 가격이나 수치는 넣지 않았어요. 메뉴와 날짜는 원본 자료 기준이며, 실제 식당이나 집밥 상황에 따라 양과 구성은 달라질 수 있어요.</footer>
+  </main>
+</body>
+</html>

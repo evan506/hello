@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>강신욱 — 자기소개</title>
+<style>
+  :root {
+    --ink: #1b1218;
+    --muted: #4b414b;
+    --line: #e8e1e6;
+    --accent: #332033;
+    --accent-soft: #efe7ee;
+    --bg: #f7f4f7;
+    --card: #ffffff;
+    --shadow: 0 10px 30px rgba(51, 32, 51, 0.1);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { font-size: 22px; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+                 "Malgun Gothic", "Noto Sans KR", sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  main {
+    max-width: 58rem;
+    margin: 2rem auto;
+    padding: 3rem 3rem 3.25rem;
+    background: var(--card);
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+  }
+
+  .avatar {
+    display: block;
+    width: 112px;
+    height: 112px;
+    margin: 0 0 1rem;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .eyebrow {
+    margin: 0 0 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  h1 {
+    margin: 0 0 0.75rem;
+    font-size: 2.9rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .intro {
+    margin: 0;
+    max-width: 42rem;
+    font-size: 1.3rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  header {
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  section {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+
+  h2 {
+    margin: 0 0 0.875rem;
+    font-size: 1.45rem;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1.25rem;
+    font-size: 1.15rem;
+  }
+
+  li {
+    margin: 0.35rem 0;
+  }
+
+  li::marker {
+    color: var(--accent);
+  }
+
+  .point {
+    margin: 0;
+    font-size: 1.15rem;
+    line-height: 1.6;
+  }
+
+  @keyframes riseIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  header, section {
+    animation: riseIn 0.6s ease-out both;
+  }
+
+  section:nth-of-type(2) {
+    animation-delay: 0.12s;
+  }
+
+  section:nth-of-type(3) {
+    animation-delay: 0.24s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    header, section {
+      animation: none;
+    }
+  }
+
+  @media (min-width: 56rem) {
+    main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 2rem;
+    }
+    header {
+      grid-column: 1 / -1;
+    }
+    section:last-of-type {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    html { font-size: 20px; }
+    main { margin: 1.25rem; padding: 1.75rem 1.25rem 2.25rem; }
+    h1 { font-size: 2.4rem; }
+    .avatar { width: 88px; height: 88px; }
+    .intro { font-size: 1.25rem; }
+    h2 { font-size: 1.4rem; }
+  }
+
+  @media print {
+    html { font-size: 14pt; }
+    body { background: #ffffff; }
+    main { display: block; margin: 0; padding: 0; background: none; border-radius: 0; box-shadow: none; }
+    section { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+  <main>
+    <header>
+      <img class="avatar" src="img/profile.jpg?v=2" width="112" height="112" alt="강신욱 프로필 사진">
+      <p class="eyebrow">자기소개</p>
+      <h1>강신욱</h1>
+      <div class="intro">
+        <p>저는 평소에 머릿속에 있는 아이디어를 구체화하고 직접 만들어 보는 걸 좋아합니다. 최근에는 AI를 활용해서 개인적으로 웹서비스나 콘텐츠를 만들어 보는 등 여러 가지 시도를 하고 있습니다.</p>
+        <p>인턴으로 활동하면서 사용자 입장에서 서비스를 살펴보고 개선점을 고민해 본 경험도 했습니다.</p>
+        <p>이번 과정에서는 실제 기업들이 어떤 문제를 겪고 있는지, 그리고 AI를 활용해서 그 문제를 어떻게 해결하고 그 효과를 확인할 수 있는지 배워보고 싶습니다. 그동안 혼자 작업하는 시간이 많았던 만큼 다양한 분야의 분들과 함께할 수 있다는 점도 기대하고 있습니다.</p>
+      </div>
+    </header>
+
+    <section>
+      <h2>주요 경험</h2>
+      <ul>
+        <li>웹 프로젝트 개발</li>
+        <li>인턴</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>AI에게 맡기고 싶은 일</h2>
+      <p class="point">스케줄과 비용 관리 요청</p>
+    </section>
+
+    <section>
+      <h2>만들고 싶은 앱</h2>
+      <p class="point">리소스 관리 앱</p>
+    </section>
+  </main>
+</body>
+</html>

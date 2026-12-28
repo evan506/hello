@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>이번 주 점심 메뉴 후보</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #1f2933;
+    --muted: #5f6b76;
+    --line: #e2e6ea;
+    --accent: #2f6f4e;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 40px 20px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+                 "Malgun Gothic", "Noto Sans KR", sans-serif;
+    line-height: 1.6;
+  }
+
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 32px 28px 28px;
+    box-shadow: 0 6px 20px rgba(31, 41, 51, 0.06);
+  }
+
+  h1 {
+    margin: 0 0 4px;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+  }
+
+  .period {
+    margin: 0 0 24px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+
+  caption {
+    caption-side: top;
+    text-align: left;
+    padding-bottom: 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  th, td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  thead th {
+    background: #eef3ef;
+    color: var(--accent);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+
+  tbody tr:hover { background: #fafbfb; }
+
+  td.day {
+    font-weight: 600;
+    white-space: nowrap;
+    width: 1%;
+  }
+
+  td.date {
+    color: var(--muted);
+    white-space: nowrap;
+    width: 1%;
+  }
+
+  .note {
+    margin: 24px 0 0;
+    padding-top: 16px;
+    border-top: 1px dashed var(--line);
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 520px) {
+    .wrap { padding: 22px 18px; }
+    th, td { padding: 10px 8px; font-size: 14px; }
+    thead th { display: none; }
+    tbody tr { display: block; border-bottom: 1px solid var(--line); padding: 8px 0; }
+    tbody tr:last-child { border-bottom: none; }
+    td { display: flex; gap: 10px; border-bottom: none; padding: 2px 0; }
+    td::before {
+      content: attr(data-label);
+      flex: 0 0 64px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>이번 주 점심 메뉴 후보</h1>
+    <p class="period">2026년 12월 21일 ~ 12월 27일</p>
+
+    <table>
+      <caption>월요일부터 금요일까지 하루 한 가지씩, 총 5가지 메뉴 후보예요.</caption>
+      <thead>
+        <tr>
+          <th scope="col">요일</th>
+          <th scope="col">날짜</th>
+          <th scope="col">메뉴 후보</th>
+          <th scope="col">메모</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="day" data-label="요일">월</td>
+          <td class="date" data-label="날짜">12월 21일</td>
+          <td data-label="메뉴 후보">김치찌개 정식</td>
+          <td data-label="메모">국물이 좋아 추운 날 먹기 좋아요</td>
+        </tr>
+        <tr>
+          <td class="day" data-label="요일">화</td>
+          <td class="date" data-label="날짜">12월 22일</td>
+          <td data-label="메뉴 후보">카레라이스</td>
+          <td data-label="메모">간단하고 빠르게 먹기 편해요</td>
+        </tr>
+        <tr>
+          <td class="day" data-label="요일">수</td>
+          <td class="date" data-label="날짜">12월 23일</td>
+          <td data-label="메뉴 후보">비빔밥</td>
+          <td data-label="메모">채소와 밥으로 가볍게 한 끼 하기 좋아요</td>
+        </tr>
+        <tr>
+          <td class="day" data-label="요일">목</td>
+          <td class="date" data-label="날짜">12월 24일</td>
+          <td data-label="메뉴 후보">불고기 덮밥</td>
+          <td data-label="메모">든든하게 먹기 좋은 메뉴예요</td>
+        </tr>
+        <tr>
+          <td class="day" data-label="요일">금</td>
+          <td class="date" data-label="날짜">12월 25일</td>
+          <td data-label="메뉴 후보">초밥 정식</td>
+          <td data-label="메모">주말 전에 기분 전환하기 좋아요</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="note">참고: 토요일과 일요일 후보는 넣지 않았어요. 필요하면 추가해 드릴게요.</p>
+  </main>
+</body>
+</html>
